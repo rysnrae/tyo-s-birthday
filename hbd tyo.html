@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Tyo!</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #b0e6ff, #e8ffe3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+        .card {
+            background: #ffffffdd;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+            max-width: 600px;
+            animation: fadeIn 1.5s ease;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-size: 2.6rem;
+            color: #007a5e;
+        }
+        p {
+            font-size: 1.2rem;
+            color: #444;
+        }
+        .deer {
+            font-size: 5rem;
+            animation: bounce 1.8s infinite ease-in-out;
+            margin-bottom: 10px;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        button {
+            background-color: #ffb703;
+            border: none;
+            padding: 12px 22px;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #ff9f1c;
+        }
+        .confetti {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #messageCard {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background: #ffffffee;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: revealCard 1.2s ease forwards;
+            font-size: 1.1rem;
+            color: #2f4f4f;
+        }
+        @keyframes revealCard {
+            0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .typing {
+            border-right: 3px solid #007a5e;
+            white-space: pre-wrap;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas class="confetti"></canvas>
+
+    <div class="card">
+        <div class="deer">🦌</div>
+        <h1>Happy Birthday, Tyo! 🎉</h1>
+        <p>You’re going to be an amazing doctor someday. Keep shining! 💚🩺</p>
+
+        <button onclick="revealMessage()">A Message From Your Old Friend 💌</button>
+
+        <div id="messageCard">
+            <span id="typedText" class="typing"></span>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.querySelector('.confetti');
+        const ctx = canvas.getContext('2d');
+        let pieces = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function startConfetti() {
+            pieces = [];
+            for (let i = 0; i < 150; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: 5 + Math.random() * 5,
+                    speed: 1 + Math.random() * 3,
+                    color: `hsl(${Math.random() * 360}, 80%, 60%)`
+                });
+            }
+            update();
+        }
+
+        function update() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach(p => {
+                p.y += p.speed;
+                if (p.y > canvas.height) p.y = -10;
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+            });
+            requestAnimationFrame(update);
+        }
+
+        let messageShown = false;
+        const message = "You have been a motivated student, a loyal best friend, and a wonderful individual overall. Time to celebrate your existence and appreciate your hard work at this exact moment. Please always be kind to yourself, for yourself, Tyo ^__^";
+
+        function revealMessage() {
+            if (messageShown) return;
+            messageShown = true;
+            startConfetti();
+
+            const card = document.getElementById("messageCard");
+            card.style.display = "block";
+
+            let i = 0;
+            function typing() {
+                if (i < message.length) {
+                    document.getElementById("typedText").innerHTML += message.charAt(i);
+                    i++;
+                    setTimeout(typing, 45);
+                }
+            }
+            typing();
+        }
+    </script>
+
+</body>
+</html>
